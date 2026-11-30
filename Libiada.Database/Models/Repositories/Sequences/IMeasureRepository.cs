@@ -3,6 +3,6 @@
 /// <summary>
 /// The MeasureRepository interface.
 /// </summary>
-interface IMeasureRepsitory : IDisposable
+ public interface IMeasureRepository : IDisposable
 {
 }

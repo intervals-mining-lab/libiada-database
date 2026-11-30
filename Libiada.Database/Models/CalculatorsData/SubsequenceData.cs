@@ -8,42 +8,42 @@ public record struct SubsequenceData
     /// <summary>
     /// The subsequence id.
     /// </summary>
-    public readonly long Id;
+    public long Id { get; }
 
     /// <summary>
     /// The starts.
     /// </summary>
-    public readonly int[] Starts;
+    public int[] Starts { get; }
 
     /// <summary>
     /// The lengths.
     /// </summary>
-    public readonly int[] Lengths;
+    public int[] Lengths { get; }
 
     /// <summary>
     /// The feature id.
     /// </summary>
-    public readonly byte FeatureId;
+    public byte FeatureId { get; }
 
     /// <summary>
     /// The partial flag.
     /// </summary>
-    public readonly bool Partial;
+    public bool Partial { get; }
 
     /// <summary>
     /// Subsequence remote id.
     /// </summary>
-    public readonly string? RemoteId;
+    public string? RemoteId { get; }
 
     /// <summary>
     /// The characteristics.
     /// </summary>
-    public double[] CharacteristicsValues;
+    public double[] CharacteristicsValues { get; set; }
 
     /// <summary>
     /// The attributes ids array.
     /// </summary>
-    public int[] Attributes;
+    public int[] Attributes { get; set; }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SubsequenceData"/> struct.

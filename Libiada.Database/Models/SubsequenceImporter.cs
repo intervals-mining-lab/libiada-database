@@ -30,7 +30,7 @@ public class SubsequenceImporter
     private readonly long sequenceId;
 
     /// <summary>
-    /// The reserch objects cache.
+    /// The research objects cache.
     /// Used to update list of ids of research objects with subsequences (annotations).
     /// </summary>
     private readonly IResearchObjectsCache cache;

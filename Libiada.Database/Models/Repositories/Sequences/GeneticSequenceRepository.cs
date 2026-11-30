@@ -116,7 +116,7 @@ public class GeneticSequenceRepository : SequenceImporter, IGeneticSequenceRepos
                                                .Where(c => researchObjectIds.Contains(c.ResearchObjectId) && c.Notation == Notation.Nucleotides)
                                                .ToArray();
 
-        // TODO: use orderby insted of cycle
+        // TODO: use orderby instead of cycle
         for (int i = 0; i < researchObjectIds.Length; i++)
         {
             sequencesIds[i] = sequences.Single(c => c.ResearchObjectId == researchObjectIds[i]).Id;

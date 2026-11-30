@@ -93,8 +93,8 @@ public partial class LibiadaDatabaseEntities : IdentityDbContext<AspNetUser, Ide
                                                  {(byte)AccordanceCharacteristic.MutualComplianceDegree})"));
 
             entity.ToTable(t => t.HasCheckConstraint("chk_accordance_characteristic_link", @$"link IN ({(byte)Link.Start},
-                                                                                                       {(byte)Link.End}, 
-                                                                                                       {(byte)Link.CycleStart}, 
+                                                                                                       {(byte)Link.End},
+                                                                                                       {(byte)Link.CycleStart},
                                                                                                        {(byte)Link.CycleEnd})"));
 
             //entity.Property(e => e.Id).HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
@@ -286,7 +286,7 @@ public partial class LibiadaDatabaseEntities : IdentityDbContext<AspNetUser, Ide
         });
 
         modelBuilder.Entity<Note>(entity =>
-        {            
+        {
             var tiesIds = Enum.GetValues<Tie>().Select(n => (byte)n);
             string tiesIdsString = string.Join(", ", tiesIds);
             entity.ToTable(t => t.HasCheckConstraint("chk_note_tie", $"tie IN ({tiesIdsString})"));

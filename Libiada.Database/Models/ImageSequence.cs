@@ -27,17 +27,17 @@ public partial class ImageSequence : AbstractSequenceEntity
     public ImageOrderExtractor OrderExtractor { get; set; }
 
     /// <summary>
-    /// Array of image transformations applied begore the extraction of the sequence.
+    /// Array of image transformations applied before the extraction of the sequence.
     /// </summary>
     [Column("image_transformations")]
-    [Comment("Array of image transformations applied begore the extraction of the sequence.")]
+    [Comment("Array of image transformations applied before the extraction of the sequence.")]
     public List<short> ImageTransformations { get; set; } = null!;
 
     /// <summary>
-    /// Array of matrix transformations applied begore the extraction of the sequence.
+    /// Array of matrix transformations applied before the extraction of the sequence.
     /// </summary>
     [Column("matrix_transformations")]
-    [Comment("Array of matrix transformations applied begore the extraction of the sequence.")]
+    [Comment("Array of matrix transformations applied before the extraction of the sequence.")]
     public List<short> MatrixTransformations { get; set; } = null!;
 
     /// <summary>

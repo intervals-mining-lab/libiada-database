@@ -5082,4 +5082,8 @@ ALTER TABLE sequence ALTER COLUMN partial DROP DEFAULT;
 ALTER TABLE task DROP CONSTRAINT chk_task_type;
 ALTER TABLE task ADD CONSTRAINT chk_task_type CHECK (task_type = ANY (ARRAY[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]));
 
+-- 06.11.2026
+-- Fix comment on source column in research objects table.
+COMMENT ON COLUMN research_object.source IS 'Source file of the image (or other type of research object).';
+
 COMMIT;

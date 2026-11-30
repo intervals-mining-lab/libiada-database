@@ -36,7 +36,7 @@ public class MusicSequence : AbstractCombinedSequence
         CreatorId = combinedSequence.CreatorId,
         Created = combinedSequence.Created,
         ModifierId = combinedSequence.ModifierId,
-        Modified = combinedSequence.Modified,        
+        Modified = combinedSequence.Modified,
         SequentialTransfer = combinedSequence.SequentialTransfer ?? throw new Exception("Music sequence sequential transfer is not present in form data"),
         PauseTreatment = combinedSequence.PauseTreatment ?? throw new Exception("Music sequence pause treatment is not present in form data")
     };

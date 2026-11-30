@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 /// <summary>
-/// Contains sequences that represent genetic texts (DNA, RNA, gene sequecnes, etc).
+/// Contains sequences that represent genetic texts (DNA, RNA, gene sequences, etc).
 /// </summary>
 [NotMapped]
 public class GeneticSequence : AbstractCombinedSequence

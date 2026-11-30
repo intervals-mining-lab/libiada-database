@@ -20,8 +20,8 @@ public class SubsequencesCharacteristicsCalculator : ISubsequencesCharacteristic
     private readonly IFullCharacteristicRepository characteristicTypeLinkRepository;
     private readonly ICombinedSequenceEntityRepositoryFactory sequenceRepositoryFactory;
 
-    public SubsequencesCharacteristicsCalculator(IDbContextFactory<LibiadaDatabaseEntities> dbFactory, 
-                                                 IFullCharacteristicRepository characteristicTypeLinkRepository, 
+    public SubsequencesCharacteristicsCalculator(IDbContextFactory<LibiadaDatabaseEntities> dbFactory,
+                                                 IFullCharacteristicRepository characteristicTypeLinkRepository,
                                                  ICombinedSequenceEntityRepositoryFactory sequenceRepositoryFactory)
     {
         this.dbFactory = dbFactory;
@@ -123,7 +123,7 @@ public class SubsequencesCharacteristicsCalculator : ISubsequencesCharacteristic
         // cycle through subsequences
         for (int i = 0; i < subsequenceIds.Length; i++)
         {
-            characteristics.TryGetValue(subsequenceIds[i], out Dictionary<short, double> sequenceDbCharacteristics);
+            characteristics.TryGetValue(subsequenceIds[i], out Dictionary<short, double>? sequenceDbCharacteristics);
             sequenceDbCharacteristics ??= [];
             double[] values = new double[calculators.Length];
 

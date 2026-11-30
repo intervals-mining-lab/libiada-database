@@ -94,11 +94,4 @@ public class FmotifRepository : IFmotifRepository
         db.SaveChanges();
         return result.Id;
     }
-
-    /// <summary>
-    /// The dispose.
-    /// </summary>
-    public void Dispose()
-    {
-    }
 }

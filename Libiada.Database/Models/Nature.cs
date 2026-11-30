@@ -9,10 +9,10 @@ using System.ComponentModel.DataAnnotations;
 public enum Nature : byte
 {
     /// <summary>
-    /// Genetic texts, nucleotides, codons, aminoacids, segmented genetic words, etc.
+    /// Genetic texts, nucleotides, codons, amino acids, segmented genetic words, etc.
     /// </summary>
     [Display(Name = "Genetic")]
-    [Description("Genetic texts, nucleotides, codons, aminoacids, segmented genetic words, etc.")]
+    [Description("Genetic texts, nucleotides, codons, amino acids, segmented genetic words, etc.")]
     Genetic = 1,
 
     /// <summary>

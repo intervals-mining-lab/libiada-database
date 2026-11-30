@@ -53,7 +53,7 @@ public class ElementRepository : IElementRepository
     }
 
     /// <summary>
-    /// Checks if daabase contains elements from given alphabet.
+    /// Checks if database contains elements from given alphabet.
     /// </summary>
     /// <param name="alphabet">
     /// The alphabet.

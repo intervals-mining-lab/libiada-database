@@ -1,9 +1,8 @@
-﻿namespace Libiada.Database.Models.Repositories.Sequences
+﻿namespace Libiada.Database.Models.Repositories.Sequences;
+
+public interface IResearchObjectsCache
 {
-    public interface IResearchObjectsCache
-    {
-        List<ResearchObject> ResearchObjects { get; }
-        List<long> ResearchObjectsWithSubsequencesIds { get; }
-        void Clear();
-    }
+    List<ResearchObject> ResearchObjects { get; }
+    List<long> ResearchObjectsWithSubsequencesIds { get; }
+    void Clear();
 }

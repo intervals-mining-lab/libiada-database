@@ -160,7 +160,7 @@ public class SubsequenceExtractor
 
     /// <summary>
     /// Extracts <see cref="BioSequence"/> for given subsequences ids
-    /// and formats header sutable for fasta file.
+    /// and formats header suitable for fasta file.
     /// </summary>
     /// <param name="subsequencesIds">
     /// Subsequences ids.

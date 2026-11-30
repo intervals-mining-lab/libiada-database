@@ -27,7 +27,7 @@ public partial class Subsequence : AbstractSequenceEntity
     /// </summary>
     [Column("notation")]
     [Display(Name = "Notation of elements in the subsequence")]
-    [Comment("Notation of the subsequence (nucleotides, triplets or aminoacids).")]
+    [Comment("Notation of the subsequence (nucleotides, triplets or amino acids).")]
     public Notation Notation { get; set; }
 
     /// <summary>

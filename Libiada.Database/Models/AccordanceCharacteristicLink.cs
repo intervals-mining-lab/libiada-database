@@ -9,11 +9,11 @@ using Libiada.Core.Core.Characteristics.Calculators.AccordanceCalculators;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contatins list of possible combinations of accordance characteristics parameters.
+/// Contains list of possible combinations of accordance characteristics parameters.
 /// </summary>
 [Table("accordance_characteristic_link")]
 [Index("AccordanceCharacteristic", "Link", Name = "uk_accordance_characteristic_link", IsUnique = true)]
-[Comment("Contatins list of possible combinations of accordance characteristics parameters.")]
+[Comment("Contains list of possible combinations of accordance characteristics parameters.")]
 public partial class AccordanceCharacteristicLink
 {
     /// <summary>

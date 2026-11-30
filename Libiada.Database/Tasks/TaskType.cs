@@ -14,7 +14,7 @@ public enum TaskType : byte
     AccordanceCalculation = 1,
 
     /// <summary>
-    /// The integral characterisctics calculation task.
+    /// The integral characteristics calculation task.
     /// </summary>
     [Display(Name = "Characteristics calculation")]
     Calculation = 2,

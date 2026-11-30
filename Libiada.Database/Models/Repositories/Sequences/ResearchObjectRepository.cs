@@ -70,19 +70,19 @@ public class ResearchObjectRepository : IResearchObjectRepository
                     SequenceType sequenceType = name.Contains("16s") ? SequenceType.Mitochondrion16SRRNA
                                               : name.Contains("plasmid") ? SequenceType.MitochondrialPlasmid
                                               : SequenceType.MitochondrialGenome;
-                    return (Group.Eucariote, sequenceType);
+                    return (Group.Eucaryote, sequenceType);
                 }
                 else if (name.Contains("18s"))
                 {
-                    return (Group.Eucariote, SequenceType.RRNA18S);
+                    return (Group.Eucaryote, SequenceType.RRNA18S);
                 }
                 else if (name.Contains("chloroplast"))
                 {
-                    return (Group.Eucariote, SequenceType.ChloroplastGenome);
+                    return (Group.Eucaryote, SequenceType.ChloroplastGenome);
                 }
                 else if (name.Contains("plastid") || name.Contains("apicoplast"))
                 {
-                    return (Group.Eucariote, SequenceType.Plastid);
+                    return (Group.Eucaryote, SequenceType.Plastid);
                 }
                 else if (name.Contains("plasmid"))
                 {
@@ -122,7 +122,7 @@ public class ResearchObjectRepository : IResearchObjectRepository
     }
 
     /// <summary>
-    /// Creates new researchoObject or extracts existing research object from database.
+    /// Creates new research object or extracts existing research object from database.
     /// </summary>
     /// <param name="sequence">
     /// The sequence to be used for research object creation or extraction.
@@ -156,7 +156,7 @@ public class ResearchObjectRepository : IResearchObjectRepository
         string collectionCountry = SequenceAttributeRepository.GetAttributeSingleValue(sources, "country");
         string collectionCoordinates = SequenceAttributeRepository.GetAttributeSingleValue(sources, "lat_lon");
 
-        string collectionDateValue = SequenceAttributeRepository.GetAttributeSingleValue(sources, "collection_date")?.Split('/')[0];
+        string? collectionDateValue = SequenceAttributeRepository.GetAttributeSingleValue(sources, "collection_date")?.Split('/')[0];
         bool hasCollectionDate = DateTime.TryParseExact(collectionDateValue, GenBankDateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime collectionDate);
         if (!string.IsNullOrEmpty(collectionDateValue) && !hasCollectionDate)
         {

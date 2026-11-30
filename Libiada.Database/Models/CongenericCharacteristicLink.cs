@@ -10,11 +10,11 @@ using Libiada.Core.Core.Characteristics.Calculators.CongenericCalculators;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contatins list of possible combinations of congeneric characteristics parameters.
+/// Contains list of possible combinations of congeneric characteristics parameters.
 /// </summary>
 [Table("congeneric_characteristic_link")]
 [Index("CongenericCharacteristic", "Link", "ArrangementType", Name = "uk_congeneric_characteristic_link", IsUnique = true)]
-[Comment("Contatins list of possible combinations of congeneric characteristics parameters.")]
+[Comment("Contains list of possible combinations of congeneric characteristics parameters.")]
 public partial class CongenericCharacteristicLink
 {
     /// <summary>

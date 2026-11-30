@@ -9,11 +9,11 @@ using Libiada.Core.Core.Characteristics.Calculators.BinaryCalculators;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contatins list of possible combinations of dependence characteristics parameters.
+/// Contains list of possible combinations of dependence characteristics parameters.
 /// </summary>
 [Table("binary_characteristic_link")]
 [Index("BinaryCharacteristic", "Link", Name = "uk_binary_characteristic_link", IsUnique = true)]
-[Comment("Contatins list of possible combinations of dependence characteristics parameters.")]
+[Comment("Contains list of possible combinations of dependence characteristics parameters.")]
 public partial class BinaryCharacteristicLink
 {
     /// <summary>

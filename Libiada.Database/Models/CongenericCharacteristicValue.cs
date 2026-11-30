@@ -6,13 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contains numeric chracteristics of congeneric sequences.
+/// Contains numeric characteristics of congeneric sequences.
 /// </summary>
 [Table("congeneric_characteristic")]
 [Index("SequenceId", "ElementId", Name = "fki_congeneric_characteristic_alphabet_element")]
 [Index("SequenceId", Name = "ix_congeneric_characteristic_sequence_id")]
 [Index("SequenceId", "ElementId", "CharacteristicLinkId", Name = "uk_congeneric_characteristic", IsUnique = true)]
-[Comment("Contains numeric chracteristics of congeneric sequences.")]
+[Comment("Contains numeric characteristics of congeneric sequences.")]
 public partial class CongenericCharacteristicValue
 {
     /// <summary>

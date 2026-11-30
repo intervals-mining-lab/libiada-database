@@ -1,14 +1,22 @@
 ﻿namespace Libiada.Database.Models.NcbiSequencesData;
 
-public class ESummaryResult
+using System.Text.Json.Serialization;
+
+public record ESummaryResult
 {
-    public string Title;
+    [JsonPropertyName("title")]
+    public required string Title { get; init; }
 
-    public DateTimeOffset UpdateDate;
+    [JsonConverter(typeof(DateOnlyJsonConverter))]
+    [JsonPropertyName("updatedate")]
+    public required DateOnly UpdateDate { get; init; }
 
-    public string AccessionVersion;
+    [JsonPropertyName("accessionversion")]
+    public required string AccessionVersion { get; init; }
 
-    public string Completeness;
+    [JsonPropertyName("completeness")]
+    public string? Completeness { get; init; }
 
-    public string Organism;
+    [JsonPropertyName("organism")]
+    public required string Organism { get; init; }
 }

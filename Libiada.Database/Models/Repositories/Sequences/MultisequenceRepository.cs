@@ -2,9 +2,6 @@
 
 using System.Text.RegularExpressions;
 
-/// <summary>
-/// 
-/// </summary>
 public class MultisequenceRepository
 {
     /// <summary>

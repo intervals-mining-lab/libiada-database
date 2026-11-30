@@ -7,12 +7,12 @@ using Microsoft.EntityFrameworkCore;
 
 
 /// <summary>
-/// Contains numeric chracteristics of elements dependece based on their arrangement in sequence.
+/// Contains numeric characteristics of elements dependence based on their arrangement in sequence.
 /// </summary>
 [Table("binary_characteristic")]
 [Index("SequenceId", Name = "ix_binary_characteristic_sequence_id")]
 [Index("SequenceId", "FirstElementId", "SecondElementId", "CharacteristicLinkId", Name = "uk_binary_characteristic", IsUnique = true)]
-[Comment("Contains numeric chracteristics of elements dependece based on their arrangement in sequence.")]
+[Comment("Contains numeric characteristics of elements dependence based on their arrangement in sequence.")]
 public partial class BinaryCharacteristicValue
 {
     /// <summary>

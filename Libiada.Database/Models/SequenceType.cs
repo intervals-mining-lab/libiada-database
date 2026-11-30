@@ -70,7 +70,7 @@ public enum SequenceType : byte
     /// The rRNA 16s.
     /// </summary>
     [Display(Name = "16S ribosomal RNA")]
-    [Description("16S ribosomal RNA of procariote")]
+    [Description("16S ribosomal RNA of procaryote")]
     [Nature(Nature.Genetic)]
     RRNA16S = 8,
 
@@ -78,7 +78,7 @@ public enum SequenceType : byte
     /// The rRNA 18s.
     /// </summary>
     [Display(Name = "18S ribosomal RNA")]
-    [Description("18S ribosomal RNA of eucariote")]
+    [Description("18S ribosomal RNA of eucaryote")]
     [Nature(Nature.Genetic)]
     RRNA18S = 9,
 
@@ -121,5 +121,4 @@ public enum SequenceType : byte
     [Description("Complete poem text")]
     [Nature(Nature.Literature)]
     CompletePoem = 14
-
 }

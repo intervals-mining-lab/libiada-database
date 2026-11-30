@@ -14,7 +14,7 @@ public enum Group : byte
     /// The bacteria.
     /// </summary>
     [Display(Name = "Bacteria")]
-    [Description("Subgroup of procariotes")]
+    [Description("Subgroup of procaryotes")]
     [Nature(Nature.Genetic)]
     Bacteria = 1,
 
@@ -51,12 +51,12 @@ public enum Group : byte
     Virus = 5,
 
     /// <summary>
-    /// The eucariote.
+    /// The eucaryote.
     /// </summary>
-    [Display(Name = "Eucariote")]
-    [Description("Eucariote")]
+    [Display(Name = "Eucaryote")]
+    [Description("Eucaryotic organisms")]
     [Nature(Nature.Genetic)]
-    Eucariote = 6,
+    Eucaryote = 6,
 
     /// <summary>
     /// The Picture.

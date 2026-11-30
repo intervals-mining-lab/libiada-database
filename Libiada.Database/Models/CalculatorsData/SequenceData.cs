@@ -24,6 +24,6 @@
 public readonly record struct SequenceData(
     long ResearchObjectId,
     string ResearchObjectName,
-    string RemoteId,
+    string? RemoteId,
     double Characteristic,
     SubsequenceData[] SubsequencesData);

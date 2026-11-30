@@ -12,7 +12,7 @@ public enum Translator : byte
     /// No translator or translated manually.
     /// </summary>
     [Display(Name = "None or manual")]
-    [Description("No translator is applied (text is original) or text translated manualy")]
+    [Description("No translator is applied (text is original) or text translated manually")]
     NoneOrManual = 0,
 
     /// <summary>

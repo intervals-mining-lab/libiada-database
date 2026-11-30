@@ -30,6 +30,6 @@ public class ImageTransformerTypeAttributeTests
     public void ImageTransformerTypeAttributeValueTest()
     {
         ImageTransformerTypeAttribute attribute = new(typeof(ImageResizer));
-        Assert.That(typeof(ImageResizer), Is.EqualTo(attribute.Value));
+        Assert.That(attribute.Value, Is.EqualTo(typeof(ImageResizer)));
     }
 }

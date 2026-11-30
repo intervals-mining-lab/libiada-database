@@ -6,7 +6,7 @@ using Libiada.Core.Core.SimpleTypes;
 /// <summary>
 /// The measure repository.
 /// </summary>
-public class MeasureRepository : IMeasureRepsitory
+public class MeasureRepository : IMeasureRepository
 {
     /// <summary>
     /// Database context.

@@ -3,6 +3,6 @@
 /// <summary>
 /// The CharacteristicRepository interface.
 /// </summary>
-public interface ICharacteristicRepository : IDisposable
+public interface ICharacteristicRepository
 {
 }

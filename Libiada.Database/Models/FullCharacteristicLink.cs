@@ -10,11 +10,11 @@ using Libiada.Core.Core.Characteristics.Calculators.FullCalculators;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contatins list of possible combinations of characteristics parameters.
+/// Contains list of possible combinations of characteristics parameters.
 /// </summary>
 [Table("full_characteristic_link")]
 [Index("FullCharacteristic", "Link", "ArrangementType", Name = "uk_full_characteristic_link", IsUnique = true)]
-[Comment("Contatins list of possible combinations of characteristics parameters.")]
+[Comment("Contains list of possible combinations of characteristics parameters.")]
 public partial class FullCharacteristicLink
 {
     /// <summary>

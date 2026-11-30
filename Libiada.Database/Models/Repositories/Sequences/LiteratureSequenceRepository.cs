@@ -46,7 +46,7 @@ public class LiteratureSequenceRepository : SequenceImporter, ILiteratureSequenc
     public void Create(LiteratureSequence sequence, Stream sequenceStream, bool dropPunctuation = false)
     {
         string stringSequence = FileHelper.ReadSequenceFromStream(sequenceStream);
-        Sequence libiadSequence;
+        Sequence libiadaSequence;
         if (sequence.Notation == Notation.Letters)
         {
             stringSequence = stringSequence.ToUpper();
@@ -54,22 +54,22 @@ public class LiteratureSequenceRepository : SequenceImporter, ILiteratureSequenc
             {
                 stringSequence = new string(stringSequence.Where(c => !char.IsPunctuation(c)).ToArray());
             }
-            libiadSequence = new Sequence(stringSequence);
+            libiadaSequence = new Sequence(stringSequence);
         }
         else
         {
             // file always contains empty string at the end
             // TODO: rewrite this, add empty string check at the end or write a normal trim
             string[] text = stringSequence.Split(['\n', '\r', ' ', '\t'], StringSplitOptions.RemoveEmptyEntries);
-            libiadSequence = new Sequence(text.Select(e => (ValueString)e).ToList());
+            libiadaSequence = new Sequence(text.Select(e => (ValueString)e).ToList());
         }
 
         CombinedSequenceEntity dbSequence = CombinedSequenceEntity.FromLiteratureSequence(sequence);
 
         ResearchObjectRepository.CreateOrExtractExistingResearchObjectForSequence(dbSequence);
 
-        sequence.Alphabet = ElementRepository.ToDbElements(libiadSequence.Alphabet, sequence.Notation, true);
-        sequence.Order = libiadSequence.Order;
+        sequence.Alphabet = ElementRepository.ToDbElements(libiadaSequence.Alphabet, sequence.Notation, true);
+        sequence.Order = libiadaSequence.Order;
 
         Create(sequence);
     }

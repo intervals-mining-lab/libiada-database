@@ -57,7 +57,7 @@ public class GroupTests
     [TestCase((Group)3, "ClassicalLiterature")]
     [TestCase((Group)4, "ObservationData")]
     [TestCase((Group)5, "Virus")]
-    [TestCase((Group)6, "Eucariote")]
+    [TestCase((Group)6, "Eucaryote")]
     [TestCase((Group)7, "Painting")]
     [TestCase((Group)8, "Photo")]
     [TestCase((Group)9, "Picture")]

@@ -1,17 +1,15 @@
 ﻿namespace Libiada.Database.Models;
-﻿
-using Libiada.Database.Attributes;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
+using Libiada.Database.Attributes;
 
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 /// <summary>
 /// Types of genetic subsequences.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<Feature>))]
 public enum Feature : byte
 {
     /// <summary>

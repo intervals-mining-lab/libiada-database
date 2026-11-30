@@ -6,13 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contains numeric chracteristics of complete sequences.
+/// Contains numeric characteristics of complete sequences.
 /// </summary>
 [Table("full_characteristic")]
 [Index("SequenceId", Name = "ix_characteristic_sequence_id")]
 [Index("CharacteristicLinkId", Name = "ix_characteristic_characteristic_type_link")]
 [Index("SequenceId", "CharacteristicLinkId", Name = "uk_characteristic", IsUnique = true)]
-[Comment("Contains numeric chracteristics of complete sequences.")]
+[Comment("Contains numeric characteristics of complete sequences.")]
 public partial class CharacteristicValue
 {
     /// <summary>

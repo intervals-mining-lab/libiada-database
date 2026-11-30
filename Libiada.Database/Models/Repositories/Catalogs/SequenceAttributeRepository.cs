@@ -68,9 +68,9 @@ public class SequenceAttributeRepository : ISequenceAttributeRepository
     /// <returns>
     /// Cleaned attribute value or null if nothing was found.
     /// </returns>
-    public static string GetAttributeSingleValue(IEnumerable<FeatureItem> source, string attributeName)
+    public static string? GetAttributeSingleValue(IEnumerable<FeatureItem> source, string attributeName)
     {
-        string result;
+        string? result;
         try
         {
             result = source.Select(s => s.Qualifiers.SingleOrDefault(q => q.Key == attributeName)

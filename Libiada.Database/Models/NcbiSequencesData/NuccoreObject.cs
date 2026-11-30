@@ -1,17 +1,17 @@
 ﻿namespace Libiada.Database.Models.NcbiSequencesData;
 
 /// <summary>
-/// Contans search search results for one sequence from GenBank.
+/// Contains search search results for one sequence from GenBank.
 /// </summary>
 public struct NuccoreObject
 {
     public string Title { get; set; }
 
-    public DateTimeOffset UpdateDate { get; set; }
+    public DateOnly UpdateDate { get; set; }
 
     public string AccessionVersion { get; set; }
 
-    public string Completeness { get; set; }
+    public string? Completeness { get; set; }
 
     public string Organism { get; set; }
 

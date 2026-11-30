@@ -1,6 +1,5 @@
 ﻿namespace Libiada.Database.Helpers;
 
-using Bio.IO;
 using Bio.IO.FastA;
 using Bio.IO.GenBank;
 
@@ -9,23 +8,17 @@ using Libiada.Database.Models.NcbiSequencesData;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-
 using System;
-using System.Globalization;
 using System.Net.Http;
 using System.Text;
-using System.Text.RegularExpressions;
-using System.Xml;
 
 /// <summary>
-/// The ncbi helper.
+/// Class that executes requests to ncbi eUtils api.
 /// </summary>
 public class NcbiHelper : INcbiHelper
 {
     /// <summary>
-    /// The base url for all eutils.
+    /// The base url for all eUtils.
     /// </summary>
     private readonly Uri BaseAddress = new(@"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/");
 
@@ -50,7 +43,7 @@ public class NcbiHelper : INcbiHelper
 
     public NcbiHelper(IConfiguration config, IHttpClientFactory httpClientFactory, ILogger<NcbiHelper> logger)
     {
-        ApiKey = config["NcbiApiKey"] ?? throw new Exception($"NcbiApiKey is not found in confiuguration.");
+        ApiKey = config["NcbiApiKey"] ?? throw new Exception($"NcbiApiKey is not found in configuration.");
         this.httpClientFactory = httpClientFactory;
         this.logger = logger;
     }
@@ -115,7 +108,7 @@ public class NcbiHelper : INcbiHelper
     /// </returns>
     public Stream GetFastaFileStream(string accession)
     {
-        string url = GetEfetchParamsString("fasta", accession);
+        string url = GetEFetchParamsString("fasta", accession);
         return GetResponseStream(url);
     }
 
@@ -130,73 +123,12 @@ public class NcbiHelper : INcbiHelper
     /// </returns>
     public Bio.ISequence DownloadGenBankSequence(string accession)
     {
-        ISequenceParser parser = new GenBankParser();
-        string url = GetEfetchParamsString("gbwithparts", accession);
+        GenBankParser parser = new();
+        string url = GetEFetchParamsString("gbwithparts", accession);
         using MemoryStream dataStream = GetResponseStream(url);
         return parser.ParseOne(dataStream);
     }
 
-    /// <summary>
-    ///
-    /// </summary>
-    /// <param name="data">
-    /// 
-    /// </param>
-    /// <param name="includePartial">
-    /// 
-    /// </param>
-    /// <param name="minLength">
-    /// 
-    /// </param>
-    /// <param name="maxLength">
-    /// 
-    /// </param>
-    /// <returns></returns>
-    public static string[] GetIdsFromNcbiSearchResults(
-        string data,
-        bool includePartial,
-        int minLength = 1,
-        int maxLength = int.MaxValue)
-    {
-        string[] searchResults = Regex.Split(data, @"^\r\n", RegexOptions.Multiline);
-        List<string> accessions = [];
-
-        foreach (string block in searchResults)
-        {
-            if (!string.IsNullOrEmpty(block))
-            {
-                string[] blockLines = block.Split('\n');
-                string seqenceName = blockLines[0];
-                string sequenceLength = blockLines[1];
-                string accession = blockLines[2];
-
-                if (includePartial || !seqenceName.Contains("partial"))
-                {
-                    int length = GetLengthFromString(sequenceLength);
-                    if (length >= minLength && length <= maxLength)
-                    {
-                        string[] idStrings = accession.Split(' ');
-                        accessions.Add(idStrings[0]);
-                    }
-                }
-            }
-        }
-
-        return accessions.ToArray();
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    /// <param name="searchTerm">
-    /// 
-    /// </param>
-    /// <param name="includePartial">
-    /// 
-    /// </param>
-    /// <returns>
-    /// 
-    /// </returns>
     public List<NuccoreObject> ExecuteESummaryRequest(string searchTerm, bool includePartial)
     {
         logger.LogInformation($"Executing ncbi ESummary request with search term: {searchTerm}", DateTime.UtcNow.ToLongTimeString());
@@ -207,60 +139,43 @@ public class NcbiHelper : INcbiHelper
     public List<NuccoreObject> ExecuteESummaryRequest(string ncbiWebEnvironment, string queryKey, bool includePartial)
     {
         List<NuccoreObject> nuccoreObjects = [];
-        const short retmax = 500;
-        int retstart = 0;
+        const short retMax = 500;
+        int retStart = 0;
         List<ESummaryResult> eSummaryResults = [];
 
         do
         {
-            string urlEsummary = $"esummary.fcgi?db=nuccore&retmode=json" +
+            string urlESummary = $"esummary.fcgi?db=nuccore&retmode=json" +
                                   $"&WebEnv={ncbiWebEnvironment}" +
                                   $"&query_key={queryKey}" +
-                                  $"&retmax={retmax}&retstart={retstart}";
-            string esummaryResponse = GetResponceString(urlEsummary);
-            retstart += retmax;
+                                  $"&retmax={retMax}&retstart={retStart}";
+            string eSummaryResponse = GetResponseString(urlESummary);
+            retStart += retMax;
 
-            JToken? esummaryResultJObject = JObject.Parse(esummaryResponse)["result"];
-            if (esummaryResultJObject != null)
+            eSummaryResults = NcbiResponseParser.ParseESummaryResponse(eSummaryResponse);
+            foreach (ESummaryResult result in eSummaryResults)
             {
-                // removing array of uids because it breakes deserialization
-                //eSummaryResults = esummaryResultJObject
-                //                        .Children<JProperty>()
-                //                        .Where(j => j.Name != "uids")
-                //                        .Select(j => j.Value.ToObject<ESummaryResult>())
-                //                        .ToList();
-
-                // alternative implementation
-                ((JObject)esummaryResultJObject).Remove("uids");
-                string esummaryResultSring = esummaryResultJObject.ToString();
-                Dictionary<string, ESummaryResult> eSummaryResultsDictionary = JsonConvert.DeserializeObject<Dictionary<string, ESummaryResult>>(esummaryResultSring)
-                    ?? throw new Exception($"Invalid esummary responce: {esummaryResultSring}");
-                eSummaryResults = eSummaryResultsDictionary.Values.ToList();
-
-                foreach (ESummaryResult result in eSummaryResults)
+                bool isPartial = result.Title.Contains("partial") || string.IsNullOrEmpty(result.Completeness);
+                if (includePartial || !isPartial)
                 {
-                    bool isPartial = result.Title.Contains("partial") || string.IsNullOrEmpty(result.Completeness);
-                    if (includePartial || !isPartial)
+                    NuccoreObject nuccoreObject = new()
                     {
-                        NuccoreObject nuccoreObject = new()
-                        {
-                            Title = result.Title,
-                            Organism = result.Organism,
-                            AccessionVersion = result.AccessionVersion,
-                            Completeness = result.Completeness,
-                            UpdateDate = result.UpdateDate
-                        };
-                        nuccoreObjects.Add(nuccoreObject);
-                    }
+                        Title = result.Title,
+                        Organism = result.Organism,
+                        AccessionVersion = result.AccessionVersion,
+                        Completeness = result.Completeness,
+                        UpdateDate = result.UpdateDate
+                    };
+                    nuccoreObjects.Add(nuccoreObject);
                 }
             }
-        } while (eSummaryResults.Count == retmax);
+        } while (eSummaryResults.Count == retMax);
 
         return nuccoreObjects;
     }
 
     /// <summary>
-    /// Requests web environment and query key from ncbi for given seqrch query.
+    /// Requests web environment and query key from ncbi for given search query.
     /// </summary>
     /// <param name="searchTerm">
     /// Search term of first part of search term.
@@ -268,15 +183,12 @@ public class NcbiHelper : INcbiHelper
     /// <returns>
     /// Tuple of NcbiWebEnvironment and QueryKey <see cref="string"/>s.
     /// </returns>
-    public (string, string) ExecuteESearchRequest(string searchTerm)
+    public (string NcbiWebEnvironment, string QueryKey) ExecuteESearchRequest(string searchTerm)
     {
         logger.LogInformation($"Executing ncbi ESearch request  with search term: {searchTerm}", DateTime.UtcNow.ToLongTimeString());
-        string urlEsearch = $"esearch.fcgi?db=nuccore&term={searchTerm}&usehistory=y&retmode=json";
-        string esearchResponseString = GetResponceString(urlEsearch);
-        ESearchResponce eSeqrchReasponce = JsonConvert.DeserializeObject<ESearchResponce>(esearchResponseString)
-            ?? throw new Exception($"Invalid esearch responce: {esearchResponseString}");
-        ESearchResult eSearchResult = eSeqrchReasponce.ESearchResult;
-        return (eSearchResult.NcbiWebEnvironment, eSearchResult.QueryKey);
+        string urlESearch = $"esearch.fcgi?db=nuccore&term={searchTerm}&usehistory=y&retmode=json";
+        string eSearchResponseString = GetResponseString(urlESearch);
+        return NcbiResponseParser.ParseESearchResponse(eSearchResponseString);
     }
 
     /// <summary>
@@ -284,7 +196,7 @@ public class NcbiHelper : INcbiHelper
     /// </summary>
     /// <param name="ids"></param>
     /// <returns></returns>
-    public (string, string) ExecuteEPostRequest(string ids)
+    public (string NcbiWebEnvironment, string QueryKey) ExecuteEPostRequest(string ids)
     {
         string data = $"db=nuccore&id={ids}";
 
@@ -307,18 +219,11 @@ public class NcbiHelper : INcbiHelper
 
         string requestResult = response.Content.ReadAsStringAsync().Result;
 
-        XmlDocument xmlReader = new();
-        xmlReader.LoadXml(requestResult);
-        XmlNode? result = xmlReader.LastChild;
-        (XmlElement? webEnv, XmlElement? queryKey) = (result?["WebEnv"], result?["QueryKey"]);
-        
-        if (webEnv?.FirstChild?.Value is null || queryKey?.FirstChild?.Value is null) throw new Exception("EPost request result is invalid");
-        
-        return (webEnv.FirstChild.Value, queryKey.FirstChild.Value);
+        return NcbiResponseParser.ParseEPostResponse(requestResult);
     }
 
     /// <summary>
-    /// Adds length linitations on sought sequences if any provided.
+    /// Adds length limitations on sought sequences if any provided.
     /// </summary>
     /// <param name="searchTerm">
     /// Search term for all fields.
@@ -330,7 +235,7 @@ public class NcbiHelper : INcbiHelper
     /// Maximum sequence length.
     /// </param>
     /// <returns>
-    /// Search term as is or formatet seqrch term with length limitations.
+    /// Search term as is or formatted search term with length limitations.
     /// </returns>
     public static string FormatNcbiSearchTerm(string searchTerm, int? minLength = null, int? maxLength = null)
     {
@@ -346,37 +251,9 @@ public class NcbiHelper : INcbiHelper
         return $"\"{searchTerm}\"[Organism] AND (\"{minLength ?? 1}\"[SLEN] : \"{maxLength ?? int.MaxValue}\"[SLEN])";
     }
 
-    /// <summary>
-    /// Converts string formated in en-US culture into integer.
-    /// </summary>
-    /// <param name="integer">
-    ///  String containing integer in american format.
-    /// </param>
-    /// <returns>
-    /// Integer value.
-    /// </returns>
-    /// <example>
-    /// (string)"1,111,520" => (int)1111520
-    /// </example>
-    private static int GetLengthFromString(string integer)
+    private string GetResponseString(string url)
     {
-        integer = integer.Split(' ')[0];
-        IFormatProvider provider = CultureInfo.CreateSpecificCulture("en-US");
-        return int.Parse(integer, NumberStyles.Integer | NumberStyles.AllowThousands, provider);
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    /// <param name="url">
-    /// 
-    /// </param>
-    /// <returns>
-    /// 
-    /// </returns>
-    private string GetResponceString(string url)
-    {
-        logger.LogInformation($"Getting ncbi responce string {BaseAddress}{url}", DateTime.UtcNow.ToLongTimeString());
+        logger.LogInformation($"Getting ncbi response string {BaseAddress}{url}", DateTime.UtcNow.ToLongTimeString());
         using Stream response = GetResponseStream(url);
         using StreamReader reader = new(response);
         string responseText = reader.ReadToEnd();
@@ -385,18 +262,18 @@ public class NcbiHelper : INcbiHelper
     }
 
     /// <summary>
-    /// Creates efetch params string with given return type.
+    /// Creates eFetch params string with given return type.
     /// </summary>
     /// <param name="retType">
     /// Response returned type.
     /// </param>
     /// <param name="accessions">
-    /// Sequences acessions in genBank.
+    /// Sequences accessions in genBank.
     /// </param>
     /// <returns>
-    /// efetch part of url with params as <see cref="string"/>.
+    /// eFetch part of url with params as <see cref="string"/>.
     /// </returns>
-    private static string GetEfetchParamsString(string retType, string accessions)
+    private static string GetEFetchParamsString(string retType, string accessions)
     {
         return $"efetch.fcgi?db=nuccore&retmode=text&rettype={retType}&id={accessions}";
     }
@@ -445,7 +322,7 @@ public class NcbiHelper : INcbiHelper
         {
             int delay = string.IsNullOrEmpty(ApiKey) ? 334 : 100;
 
-            // calculationg time to next request
+            // calculating time to next request
             TimeSpan timeToRequest = (lastRequestDateTime + TimeSpan.FromMilliseconds(delay)) - DateTimeOffset.UtcNow;
 
             if (timeToRequest > TimeSpan.Zero)

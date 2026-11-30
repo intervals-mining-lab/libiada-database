@@ -1,6 +1,9 @@
 ﻿namespace Libiada.Database.Models.NcbiSequencesData;
 
-public record class ESearchResponce
+using System.Text.Json.Serialization;
+
+public record class ESearchResponse
 {
+    [JsonPropertyName("esearchresult")]
     public required ESearchResult ESearchResult { get; init; }
 }

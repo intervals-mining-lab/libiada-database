@@ -26,7 +26,6 @@
 		<PackageReference Include="NetBio.Core" Version="3.0.0-alpha" />
 		<PackageReference Include="Npgsql" Version="10.0.3" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
-		<PackageReference Include="Npgsql.Json.NET" Version="10.0.3" />
 	</ItemGroup>
 
 	<ItemGroup>

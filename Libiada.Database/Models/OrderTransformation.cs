@@ -10,7 +10,7 @@ public enum OrderTransformation : byte
     [Core.Attributes.Link(Link.NotApplied)]
     Dissimilar = 1,
 
-    [Display(Name = "High order with link to the begining")]
+    [Display(Name = "High order with link to the beginning")]
     [Core.Attributes.Link(Link.Start)]
     HighOrderToStart = 2,
 
@@ -18,7 +18,7 @@ public enum OrderTransformation : byte
     [Core.Attributes.Link(Link.End)]
     HighOrderToEnd = 3,
 
-    [Display(Name = "High order with cyclic link to the begining")]
+    [Display(Name = "High order with cyclic link to the beginning")]
     [Core.Attributes.Link(Link.CycleStart)]
     HighOrderCyclicToStart = 4,
 

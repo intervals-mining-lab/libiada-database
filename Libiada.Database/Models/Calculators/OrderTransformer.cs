@@ -1,5 +1,5 @@
-﻿namespace Libiada.Database.Models;
-﻿
+﻿namespace Libiada.Database.Models.Calculators;
+
 using Libiada.Core.Core;
 using Libiada.Core.DataTransformers;
 using Libiada.Core.Extensions;

@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-
 /// <summary>
 /// Base table for all sequences that are stored in the database as alphabet and order.
 /// </summary>

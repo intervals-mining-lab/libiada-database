@@ -6,13 +6,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Contains numeric chracteristics of accordance of element in different sequences.
+/// Contains numeric characteristics of accordance of element in different sequences.
 /// </summary>
 [Table("accordance_characteristic")]
 [Index("FirstSequenceId", Name = "ix_accordance_characteristic_first_sequence_id")]
 [Index("SecondSequenceId", Name = "ix_accordance_characteristic_second_sequence_id")]
 [Index("FirstSequenceId", "SecondSequenceId", "FirstElementId", "SecondElementId", "CharacteristicLinkId", Name = "uk_accordance_characteristic", IsUnique = true)]
-[Comment("Contains numeric chracteristics of accordance of element in different sequences.")]
+[Comment("Contains numeric characteristics of accordance of element in different sequences.")]
 public partial class AccordanceCharacteristicValue
 {
     /// <summary>

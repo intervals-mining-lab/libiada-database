@@ -97,11 +97,4 @@ public class CharacteristicRepository : ICharacteristicRepository
             }
         }
     }
-
-    /// <summary>
-    /// The dispose.
-    /// </summary>
-    public void Dispose()
-    {
-    }
 }
